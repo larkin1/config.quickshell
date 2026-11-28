@@ -10,7 +10,7 @@ Item {
 
   implicitHeight: Theme.barHeight
   implicitWidth: visible ? content.implicitWidth : 0
-  visible: battery ?? false
+  visible: battery.isLaptopBattery
 
   property var battery: UPower.displayDevice
 
