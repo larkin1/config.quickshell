@@ -1,22 +1,12 @@
-pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Services.Pam
 import Quickshell.Wayland
-import Quickshell.Io
 import "../.."
 
 Scope {
   id: root
 
-  function lock() {
-    pam.start();
-    lock.locked = true;
-    password = "";
-  }
-  function unlock() {
-    lock.locked = false;
-  }
   function submit(pw) {
     if (!pam.active) {
       pam.start();
@@ -30,8 +20,13 @@ Scope {
   property bool authenticating: false
 
   WlSessionLock {
-    id: lock
-    locked: false
+    id: sessionLock
+    locked: ShellUI.locked
+
+    onLockedChanged: if (locked) {
+      pam.start();
+      root.password = "";
+    }
 
     WlSessionLockSurface {
       color: Colors.md3.surface_container_lowest
@@ -45,20 +40,22 @@ Scope {
 
         anchors.centerIn: parent
 
+        // qmllint disable unqualified
         PasswordField {
           id: passwordField
           anchors.centerIn: parent
-          text: LockScreen.password
-          onTextEdited: {
-            LockScreen.password = text;
+          text: root.password
+          onTextEdited: text => {
+            root.password = text;
           }
-          error: LockScreen.authFailed
-          authenticating: LockScreen.authenticating
+          error: root.authFailed
+          authenticating: root.authenticating
 
-          onAccepted: {
-            LockScreen.authenticating = true;
-            LockScreen.submit(text);
+          onAccepted: text => {
+            root.authenticating = true;
+            root.submit(text);
           }
+          // qmllint enable
 
           Timer {
             interval: 50
@@ -75,7 +72,7 @@ Scope {
     config: "login"
     onCompleted: result => {
       if (result === PamResult.Success) {
-        root.unlock();
+        ShellUI.unlock();
         root.authenticating = false;
       } else {
         pam.start();
@@ -83,13 +80,6 @@ Scope {
         root.authFailed = true;
         root.authenticating = false;
       }
-    }
-  }
-
-  IpcHandler {
-    target: "lockScreen"
-    function lock(): void {
-      root.lock();
     }
   }
 }

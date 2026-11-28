@@ -9,6 +9,7 @@ Singleton {
 
   property string multiMenu: "" // see ../multiCenter/MultiUI.qml for a list of options
   property string mode: "none"
+  property bool locked: false
 
   readonly property bool anyOverlay: mode !== "none"
   readonly property bool multiOpen: mode === "multi"
@@ -16,6 +17,15 @@ Singleton {
 
   function close() {
     mode = "none";
+  }
+
+  function lock() {
+    close();
+    locked = true;
+  }
+
+  function unlock() {
+    locked = false;
   }
 
   function openMulti(menu) {
@@ -57,6 +67,9 @@ Singleton {
     }
     function openPower(): void {
       ui.openPower();
+    }
+    function lock(): void {
+      ui.lock();
     }
   }
 }

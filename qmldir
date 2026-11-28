@@ -1,14 +1,14 @@
 singleton ShellUI lib/services/ShellUI.qml
 singleton Theme lib/services/Theme.qml
-singleton PowerMenu lib/overlays/PowerMenu.qml
-singleton LockScreen lib/overlays/LockScreen.qml
 singleton Media lib/services/Media.qml
 singleton Record lib/services/Record.qml
 singleton Colors lib/services/Colors.qml
 singleton Bt lib/services/Bt.qml
+Bar bar/Bar.qml
+PowerMenu lib/overlays/PowerMenu.qml
+LockScreen lib/overlays/LockScreen.qml
 LeftGroup bar/LeftGroup.qml
 RightGroup bar/RightGroup.qml
-Bar bar/Bar.qml
 StyledText lib/components/StyledText.qml
 Border lib/components/Border.qml
 Workspaces lib/widgets/Workspaces.qml

@@ -1,4 +1,3 @@
-pragma Singleton
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -123,7 +122,7 @@ PanelWindow { //qmllint disable uncreatable-type
       focusRight: poweroff
 
       onClicked: {
-        LockScreen.lock();
+        ShellUI.lock();
       }
     }
 
