@@ -60,97 +60,27 @@ RowLayout {
     reversed: true
     HoverHandler {
       id: audioHoverInit
-      onHoveredChanged: {
-        if (hovered) {
-          audioCloseTimer.stop();
-          audioOpen.start();
-        } else {
-          audioCloseTimer.restart();
-        }
-      }
     }
   }
 
-  Rectangle {
-    id: audioRect
-
-    implicitWidth: 0
+  HoverModule {
+    id: tmp
     implicitHeight: Theme.barHeight
+    showAlt: audioHoverInit.hovered
+
     color: Colors.md3.surface_container_lowest
-    clip: true
 
-    HoverHandler {
-      id: audioHover
-      onHoveredChanged: {
-        if (hovered) {
-          audioCloseTimer.stop();
-        } else {
-          audioCloseTimer.restart();
-        }
+    Connections {
+      target: Audio
+      function onAdjusted() {
+        tmp.showAltsig();
       }
     }
 
-    Timer {
-      id: audioCloseTimer
-      interval: Theme.collapseTimeout
-      onTriggered: {
-        if (!audioHover.hovered) {
-          audioClose.start();
-        }
-      }
-    }
-
-    RowLayout {
-      id: audio
-      anchors.centerIn: parent
-      Mic {
-        id: mic
-        onChanged: {
-          audioOpen.start();
-          audioCloseTimer.restart();
-        }
-      }
-      OutVol {
-        id: outVol
-        onChanged: {
-          audioOpen.start();
-          audioCloseTimer.restart();
-        }
-      }
-    }
-
-    SequentialAnimation {
-      id: audioOpen
-      PropertyAnimation {
-        target: audioRect
-        property: "implicitWidth"
-        to: audio.implicitWidth
-        duration: Theme.animationDuration
-        easing: Theme.animationEasing
-      }
-      PropertyAnimation {
-        target: audio
-        property: "opacity"
-        to: 1
-        duration: Theme.animationDuration
-        easing: Theme.animationEasing
-      }
-    }
-    SequentialAnimation {
-      id: audioClose
-      PropertyAnimation {
-        target: audio
-        property: "opacity"
-        to: 0
-        duration: Theme.animationDuration
-        easing: Theme.animationEasing
-      }
-      PropertyAnimation {
-        target: audioRect
-        property: "implicitWidth"
-        to: 0
-        duration: Theme.animationDuration
-        easing: Theme.animationEasing
+    alternate: Component {
+      RowLayout {
+        Mic {}
+        OutVol {}
       }
     }
   }
@@ -159,6 +89,9 @@ RowLayout {
     foreground: Colors.md3.surface_container
     background: Colors.md3.surface_container_lowest
     reversed: true
+    HoverHandler {
+      id: testb
+    }
   }
 
   Rectangle {

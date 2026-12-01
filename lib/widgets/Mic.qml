@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import Quickshell.Services.Pipewire
+// import Quickshell.Services.Pipewire
 import Quickshell.Widgets
 import "../.."
 
@@ -9,39 +9,39 @@ Item {
   implicitWidth: micIcon.implicitWidth + Theme.margin
   implicitHeight: Theme.barHeight
 
-  signal changed
+  // signal changed
 
-  readonly property var source: Pipewire.defaultAudioSource
-
-  PwObjectTracker {
-    id: obj
-    objects: root.source ? [root.source] : []
-  }
+  // readonly property var source: Pipewire.defaultAudioSource
+  //
+  // PwObjectTracker {
+  //   id: obj
+  //   objects: root.source ? [root.source] : []
+  // }
 
   IconImage {
     id: micIcon
     implicitSize: Theme.iconSize
     anchors.centerIn: parent
     mipmap: true
-    opacity: root.source?.audio.muted ? 0.38 : 1.0
-    source: root.source?.audio.muted ? Qt.resolvedUrl("../../svg/mic-inactive.svg") : Qt.resolvedUrl("../../svg/mic-active.svg")
+    opacity: Audio.source?.audio.muted ? 0.38 : 1.0
+    source: Audio.source?.audio.muted ? Qt.resolvedUrl("../../svg/mic-inactive.svg") : Qt.resolvedUrl("../../svg/mic-active.svg")
     layer.enabled: true
     layer.effect: MultiEffect {
       colorization: 1.00
       colorizationColor: Colors.md3.on_surface
     }
-    onSourceChanged: {
-      root.changed();
-    }
+    // onSourceChanged: {
+    //   root.changed();
+    // }
   }
 
   MouseArea {
     visible: true
     anchors.fill: parent
     onClicked: {
-      if (!root.source)
+      if (!Audio.source)
         return;
-      root.source.audio.muted = !root.source.audio.muted;
+      Audio.source.audio.muted = !Audio.source.audio.muted;
     }
     cursorShape: Qt.PointingHandCursor
   }

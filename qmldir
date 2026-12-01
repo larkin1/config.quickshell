@@ -4,12 +4,14 @@ singleton Media lib/services/Media.qml
 singleton Record lib/services/Record.qml
 singleton Colors lib/services/Colors.qml
 singleton Bt lib/services/Bt.qml
+singleton Audio lib/services/Audio.qml
 Bar bar/Bar.qml
 PowerMenu lib/overlays/PowerMenu.qml
 LockScreen lib/overlays/LockScreen.qml
 LeftGroup bar/LeftGroup.qml
 RightGroup bar/RightGroup.qml
 StyledText lib/components/StyledText.qml
+HoverModule lib/components/HoverModule.qml
 Border lib/components/Border.qml
 Workspaces lib/widgets/Workspaces.qml
 Clock lib/widgets/Clock.qml

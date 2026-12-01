@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
-import Quickshell.Services.Pipewire
+// import Quickshell.Services.Pipewire
 import Quickshell.Widgets
 import "../.."
 
@@ -10,9 +10,9 @@ Item {
   implicitWidth: vollayout.implicitWidth + Theme.margin
   implicitHeight: Theme.barHeight
 
-  signal changed
+  // signal changed
 
-  readonly property var sink: Pipewire.defaultAudioSink
+  // readonly property var sink: Pipewire.defaultAudioSink
 
   function sinkIconType(node) {
     if (!node)
@@ -46,9 +46,9 @@ Item {
     return "../../svg/vol-max.svg";
   }
 
-  PwObjectTracker {
-    objects: root.sink ? [root.sink] : []
-  }
+  // PwObjectTracker {
+  //   objects: root.sink ? [root.sink] : []
+  // }
 
   RowLayout {
     id: vollayout
@@ -58,11 +58,11 @@ Item {
       id: volicon
       implicitSize: Theme.fontSize
       mipmap: true
-      source: Qt.resolvedUrl(root.sinkIconType(root.sink))
-      onSourceChanged: {
-        root.changed();
-      }
-      opacity: root.sink?.audio.muted ? 0.38 : 1.0
+      source: Qt.resolvedUrl(root.sinkIconType(Audio.sink))
+      // onSourceChanged: {
+      //   root.changed();
+      // }
+      opacity: Audio.sink?.audio.muted ? 0.38 : 1.0
       layer.enabled: true
       layer.effect: MultiEffect {
         colorization: 1.00
@@ -71,11 +71,11 @@ Item {
     }
     StyledText {
       id: vol
-      text: (root.sink && root.sink.audio) ? Math.round(root.sink.audio.volume * 100) + "%" : "-%"
-      color: root.sink?.audio.muted ? Qt.alpha(Colors.md3.on_surface, 0.38) : Colors.md3.on_surface
-      onTextChanged: {
-        root.changed();
-      }
+      text: (Audio.sink && Audio.sink.audio) ? Math.round(Audio.sink.audio.volume * 100) + "%" : "-%"
+      color: Audio.sink?.audio.muted ? Qt.alpha(Colors.md3.on_surface, 0.38) : Colors.md3.on_surface
+      // onTextChanged: {
+      //   root.changed();
+      // }
     }
   }
 
@@ -83,20 +83,20 @@ Item {
     visible: true
     anchors.fill: parent
     onClicked: {
-      if (!root.sink)
+      if (!Audio.sink)
         return;
-      root.sink.audio.muted = !root.sink.audio.muted;
+      Audio.sink.audio.muted = !Audio.sink.audio.muted;
     }
     cursorShape: Qt.PointingHandCursor
     onWheel: wheel => {
       if (wheel.angleDelta.y < 0) {
-        root.sink.audio.volume -= 0.01;
+        Audio.sink.audio.volume -= 0.01;
       }
       if (wheel.angleDelta.y > 0) {
-        if (root.sink.audio.volume + 0.01 <= 1)
-          root.sink.audio.volume += 0.01;
+        if (Audio.sink.audio.volume + 0.01 <= 1)
+          Audio.sink.audio.volume += 0.01;
         else
-          root.sink.audio.volume = 1;
+          Audio.sink.audio.volume = 1;
       }
       wheel.accepted = true;
     }
