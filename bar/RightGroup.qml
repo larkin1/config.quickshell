@@ -165,7 +165,7 @@ RowLayout {
     id: battRect
     color: Colors.md3.surface_container
     implicitHeight: Theme.barHeight
-    implicitWidth: batt.implicitWidth + Theme.margin
+    implicitWidth: batt.visible ? batt.implicitWidth + Theme.margin : 0
     Battery {
       id: batt
       anchors.centerIn: parent
